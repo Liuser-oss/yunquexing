@@ -7,8 +7,11 @@
 <meta name="theme-color" content="#0b2327">
 <link rel="icon" href="./mark.svg">
 <link rel="preload" href="./art/title.webp" as="image">
+<link rel="preload" href="./art/silk.webp" as="image" crossorigin="anonymous">
+<link rel="preload" href="./art/patina.webp" as="image" crossorigin="anonymous">
+<link rel="preload" href="./art/heavens.webp" as="image" crossorigin="anonymous">
 <link rel="preload" href="./fonts/song.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./game.css?v=3a6d3256d85">
+<link rel="stylesheet" href="./game.css?v=1948028ad92">
 <meta name="description" content="云阙行 · 白玉京。御剑穿城，六人同游，合力破阵与渡劫。"><meta name="referrer" content="no-referrer"></head>
 <body data-screen="home">
 <canvas id="game" aria-label="云阙行游戏画面" tabindex="-1"></canvas>
@@ -20,6 +23,11 @@
     <div class="choices">
       <button data-do="start" class="imperial primary" id="start"><i data-icon="blade"></i><span>踏剑入城</span></button>
       <button data-do="join" class="imperial" id="join"><i data-icon="party"></i><span>加入房间</span></button>
+      <div class="side-entries">
+        <button data-do="walk" title="从朱雀长街以第一人称入城"><i data-icon="lotus"></i>漫步长街</button>
+        <span></span>
+        <button data-do="trial" title="灵力无限的试剑场"><i data-icon="bolt"></i>试剑毁城</button>
+      </div>
       <button data-do="tour" class="tour-button"><em></em><i data-icon="tour"></i>云游白玉京<em></em></button>
     </div>
   </div>
@@ -65,11 +73,13 @@
       <p id="task"></p>
       <div id="seals"></div>
     </button>
+    <button data-do="quickreset" id="renew" hidden><i data-icon="refresh"></i>重建仙城 <kbd>Y</kbd></button>
     <div id="squad"></div>
   </div>
   <div class="corner">
     <div class="functions">
       <button data-do="room" id="party" title="邀请道友 O"><i data-icon="party"></i><b id="partyCount"></b><small id="linkCode"></small></button>
+      <button data-do="perspective" id="perspective" title="切换第一人称 V" aria-label="切换视角"><i data-icon="eye"></i></button>
       <button data-do="help" title="操作指引 H" aria-label="操作指引"><i data-icon="book"></i></button>
       <button data-do="options" title="设置 K" aria-label="设置"><i data-icon="gear"></i></button>
     </div>
@@ -116,6 +126,6 @@
 <button id="reveal" data-do="photo" title="显示界面" aria-label="显示界面" hidden><i data-icon="eye"></i></button>
 <div id="load"><div><img src="./art/title.webp" alt=""><div id="loadingBar"><b></b></div><p>云海初开</p></div></div>
 <noscript>请启用 JavaScript 后进入白玉京。</noscript>
-<script type="module" src="./game.js?v=3a6d3256d85"></script>
+<script type="module" src="./game.js?v=1948028ad92"></script>
 </body>
 </html>
