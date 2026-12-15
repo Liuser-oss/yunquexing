@@ -6,8 +6,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#0b2327">
 <link rel="icon" href="./mark.svg">
-<link rel="modulepreload" href="./game.js?v=bc447170bac" fetchpriority="high">
-<link rel="stylesheet" href="./game.css?v=bc447170bac">
+<link rel="modulepreload" href="./modules/AFUWAWJ7.js" fetchpriority="high">
+<link rel="modulepreload" href="./modules/WZCF2E7H.js" fetchpriority="high">
+<link rel="modulepreload" href="./game.js?v=1c36dbf8701" fetchpriority="high">
+<link rel="modulepreload" href="./modules/XKNUGCAH.js" fetchpriority="high">
+<link rel="modulepreload" href="./modules/KYRCGCTO.js" fetchpriority="high">
+<link rel="modulepreload" href="./modules/HFVZC6CJ.js" fetchpriority="high">
+<link rel="modulepreload" href="./modules/AJXWTFMQ.js" fetchpriority="high">
+<link rel="modulepreload" href="./modules/G5VSLP5R.js" fetchpriority="high">
+<link rel="modulepreload" href="./modules/PRAVE3WR.js" fetchpriority="high">
+<link rel="modulepreload" href="./modules/MAB4ZMMB.js" fetchpriority="high">
+<link rel="stylesheet" href="./game.css?v=1c36dbf8701">
 <meta name="description" content="云阙行 · 白玉京。御剑穿城，六人同游，合力破阵与渡劫。"><meta name="referrer" content="no-referrer"></head>
 <body data-screen="home">
 <canvas id="game" aria-label="云阙行游戏画面" tabindex="-1"></canvas>
@@ -126,11 +135,15 @@
 (() => {
   const status=document.querySelector('#load p')
   const began=Date.now()
+  const scripts=Array.from(document.querySelectorAll('link[rel="modulepreload"]'),link=>link.href)
+  const bar=document.querySelector('#loadingBar b')
   const clock=setInterval(() => {
     if(!/^(云海初开|正在载入游戏)/.test(status.textContent)||document.body.dataset.ready){clearInterval(clock);return}
     const seconds=Math.round((Date.now()-began)/1000)
-    if(seconds>=4)status.textContent='正在载入游戏 · '+seconds+' 秒'
-  },1000)
+    const count=scripts.filter(href=>performance.getEntriesByName(href).length).length
+    bar.style.width=(4+60*count/scripts.length)+'%'
+    if(seconds>=2)status.textContent='正在载入游戏 · '+count+' / '+scripts.length
+  },400)
   let retries=0
   addEventListener('error', e => {
     if(e.target?.tagName!=='SCRIPT'||!e.target.src.includes('game.js?'))return
@@ -142,6 +155,17 @@
       return
     }
     clearInterval(clock)
+    // A failed ESM dependency remains failed in the document's module
+    // registry. A fresh document is required for the browser to retry it.
+    try {
+      const key='yunque.boot-retry'
+      if(Date.now()-Number(sessionStorage.getItem(key))>240000) {
+        sessionStorage.setItem(key, String(Date.now()))
+        status.textContent='重新连接中…'
+        setTimeout(()=>location.reload(),680)
+        return
+      }
+    } catch {}
     status.textContent='游戏文件下载中断'
     const again=document.createElement('button')
     again.textContent='重新加载'
@@ -150,6 +174,6 @@
   },true)
 })()
 </script>
-<script type="module" src="./game.js?v=bc447170bac"></script>
+<script type="module" src="./game.js?v=1c36dbf8701"></script>
 </body>
 </html>
