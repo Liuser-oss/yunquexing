@@ -2492,3 +2492,41 @@ body.locked #game {
   .travel-list button small {font-size:.79em;}
 }
 @media(max-width:640px){#panel .travel-list button {font-size:.86em;}}
+
+#home .side-entries {grid-template-columns:1fr 1px 1fr 1px 1fr; width:114%;margin-left:-7%}
+#home .side-entries button[data-do="collapse"] {color:#ffdc89;letter-spacing:.065em}
+#home .side-entries button {white-space:nowrap}
+@media (max-height:760px),(max-width:1080px){
+ #home .side-entries i{display:none}
+ #home .side-entries button{letter-spacing:.035em}
+}
+
+/* Keep the field of view clear while following the building silhouette. */
+body.watch #hud .status, body.watch .direction, body.watch #advance,
+body.watch #hud .mini,body.watch #ping,body.watch #seals,body.watch #log .sys {display:none}
+body.watch #hud .mission {top:var(--edge);gap:.48em;}
+body.watch .mission > button:first-child {
+  color:#f4edd7;border-left:2px solid #e2bd6a; background:linear-gradient(105deg,#0b1c22e0,#13222bbe 64%,#13222b24);
+  padding:.73em 1.22em .73em 1em; gap:.27em; text-shadow:0 1px 3px #130d09
+}
+body.watch #chapter {font-size:1.03em;letter-spacing:.129em;color:#fff4cc}
+body.watch .mission p {font-size:.86em;color:#fff6e4}
+body.watch #hud #renew{font-size:.9em;background:linear-gradient(102deg,#121f26cc,#18282fc2)}
+body.watch #hud #target {font-size:.87em;opacity:.87;white-space:nowrap}
+body.watch #hud #aim {scale:.65}
+@media(pointer:fine) and (min-width:761px) {
+  body.watch #castbar {left:50%;right:auto;bottom:3.3vh;transform:translateX(-50%);align-items:center;gap:0}
+  body.watch #castbar .traverse {display:none}
+  body.watch #castbar .abilities {padding:.83em 1.51em .63em;gap:1.55em;background:linear-gradient(90deg,transparent,#0a202ab5 9%,#051923c7 50%,#0b232eb5 91%,transparent)}
+  body.watch #hud .ability .icon {width:clamp(33px,3.08vw,57px);box-shadow:0 0 0 1px #071e2f,0 0 0 2px #d1ab69,0 3px 6px #000b}
+  body.watch #hud .ability .caption {font-size:.79em;letter-spacing:.06em}
+  body.watch #hud .ability kbd {font-size:.73em}
+  body.watch #hud #guide {top:auto;bottom:calc(4.14vh + clamp(33px,3.08vw,57px) + 2.53em);font-size:.91em;}
+  body.watch #hud #keyline {display:none}
+  body.watch #hud .functions button {font-size:.88em}
+}
+@media (max-width:760px) {
+  body.watch #hud #task {display:none}
+  body.watch #hud .mission {font-size:.84em;top:14px}
+  body.watch #hud #renew {font-size:.95em}
+}
