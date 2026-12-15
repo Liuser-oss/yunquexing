@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>云阙行 · 白玉京</title>
+<meta name="description" content="御剑游白玉京，撼岳摧楼，六人同游。">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b2327">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzAiIGZpbGw9IiMwYjM0M2MiIHN0cm9rZT0iI2UxYmE3OCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0ibTYgNDEgMTgtMjIgNiA4TDM5IDlsMTkgMzQtMTgtMjEtOCAxMi04LTZ6IiBmaWxsPSIjZmNlOWI3Ii8+PHBhdGggZD0iTTEzIDQzcTE0IDggMzUtMi0xNCAxNi0zNSAyIiBmaWxsPSIjNzhkOWQxIi8+PC9zdmc+DQo=">
+<style>
+html,body{margin:0;background:#0b2327}
+#yqx-portal{font-family:'STSong','SimSun',serif;position:fixed;inset:0;background:radial-gradient(ellipse at 50% 35%,#174a52,#0c2a30 51%,#081c23);color:#f5dcae;display:grid;place-items:center;text-align:center}
+#yqx-portal section{display:grid;justify-items:center}
+#yqx-portal svg{height:min(19vh,130px);filter:drop-shadow(0 0 15px #b0e9df40);overflow:visible}
+#yqx-portal svg .ring{transform-origin:center;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#yqx-portal h1{font:normal clamp(34px,6vw,66px)/1.2 'STKaiti','KaiTi','STSong',serif;letter-spacing:.24em;text-indent:.24em;margin:.32em 0 .17em}
+#yqx-portal small{font-size:14px;color:#c8dcd6;letter-spacing:.55em;text-indent:.55em}
+#yqx-portal small:before,#yqx-portal small:after{content:'';height:1px;width:40px;background:linear-gradient(to left,#dbbd80,transparent);display:inline-block;vertical-align:middle;margin:0 14px 2px 8px}
+#yqx-portal small:after{transform:rotate(180deg);margin:0 8px 2px 6px}
+#yqx-portal p{font:14px/1.6 'Microsoft YaHei','PingFang SC',sans-serif;letter-spacing:.12em;margin:clamp(26px,7vh,55px) 0 16px;color:#daebe6}
+#yqx-portal button{border:1px solid #b29662;border-radius:5px;background:#132f34;color:#ffdfa6;font-size:16px;padding:9px 22px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#yqx-portal svg .ring{animation:none}}
+</style>
+</head>
+<body>
+<main id="yqx-portal">
+<section>
+<svg aria-hidden="true" viewBox="-62 -62 124 124" fill="none" stroke="#d9ba82">
+<g class="ring"><circle r="51" opacity=".65"/><circle r="55" stroke-dasharray="1 6.199" stroke-width="3"/>
+<path d="M0-61l4 6-4 6-4-6ZM61 0l-6 4-6-4 6-4ZM0 61l-4-6 4-6 4 6ZM-61 0l6-4 6 4-6 4Z" fill="#efdaa5"/></g>
+<path d="M-44 9l13-6 9 2 12-14 6 2 10-20 13 25 5-3 11 13 8 1M-35 14l11-3 7 1 13-9 8 2 3-17 4 13 9 8 12 3M-28 20h34l10-3h17M-17 25h18l4 3h15M-9 32h19" stroke-linejoin="round" stroke-width="1.75"/>
+<circle cx="-15" cy="-21" r="6" fill="#ffe4ae"/>
+</svg>
+<h1>云阙行</h1>
+<small>白玉京</small>
+<p id="arrival" role="status" aria-live="polite">正在载入仙城…</p>
+<button id="try-yqx" type="button" hidden>重新连接</button>
+<noscript>请启用 JavaScript 后进入白玉京。</noscript>
+</section>
+</main>
+<script>
+(()=>{
+  const sources=["https://cdn.jsdelivr.net/gh/Liuser-oss/yunquexing@8a036e9cf078f5c19972fe85699cbd1bb2dc15c1/play/baiyujing-a70918ff0e0d.js","https://fastly.jsdelivr.net/gh/Liuser-oss/yunquexing@8a036e9cf078f5c19972fe85699cbd1bb2dc15c1/play/baiyujing-a70918ff0e0d.js","https://liuser-oss.github.io/yunquexing/play/baiyujing-a70918ff0e0d.js"],hash="sha256-pwkY/w4NSLqSHVMALSW6DFk1rvm1/3k2La3B6Abmf8Q="
+  const root=document.getElementById('yqx-portal')
+  const info=document.getElementById('arrival'),again=document.getElementById('try-yqx')
+  function begin() {
+    let next=0,errors=0,timer
+    const complete=()=>root.dataset.started||!root.isConnected
+    const done=()=>{
+      if(complete())return
+      clearTimeout(timer)
+      info.textContent='连接较慢，请重试。建议使用系统浏览器打开。'
+      again.hidden=false
+    }
+    const deadline=setTimeout(done,33000)
+    function tryNext() {
+      if(complete()||next===sources.length)return
+      const current=next++
+      const script=document.createElement('script')
+      script.crossOrigin='anonymous'
+      script.integrity=hash
+      script.async=true
+      script.fetchPriority='high'
+      script.referrerPolicy='no-referrer'
+      script.src=sources[current]
+      script.onload=()=>{clearTimeout(timer);clearTimeout(deadline);if(!complete())done()}
+      script.onerror=()=>{
+        if(complete())return
+        errors++
+        if(errors===sources.length){clearTimeout(deadline);done();return}
+        if(next===current+1){clearTimeout(timer);tryNext()}
+      }
+      if(current)info.textContent='正在切换线路…'
+      document.head.append(script)
+      if(next<sources.length)timer=setTimeout(tryNext,current?6000:4000)
+    }
+    tryNext()
+  }
+  again.onclick=()=>location.reload()
+  begin()
+})()
+</script>
+</body>
+</html>
