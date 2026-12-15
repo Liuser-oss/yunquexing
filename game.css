@@ -2530,3 +2530,15 @@ body.watch #hud #aim {scale:.65}
   body.watch #hud .mission {font-size:.84em;top:14px}
   body.watch #hud #renew {font-size:.95em}
 }
+
+@media(pointer:coarse), (max-width:760px){
+  body.watch #castbar::before {
+    content:"";
+    position:absolute;
+    inset:-1.05em -1.06em -.68em -1.35em;
+    background:radial-gradient(ellipse closest-side,#041925a8,transparent);
+    pointer-events:none;
+  }
+  body.watch .traverse {position:relative}
+  body.watch #hud #renew,body.watch #hud .mission > button:first-child {font-size:1em}
+}
